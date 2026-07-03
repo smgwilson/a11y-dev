@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { getMediumArticles } from '@/lib/getMediumArticles';
+
+const articles = await getMediumArticles(20);
+---
+
+<BaseLayout
+  title="Writing"
+  description="Articles by Sheri Wilson on accessibility, frontend engineering, and AI — published on Medium."
+>
+  <div class="section">
+    <header class="mb-12">
+      <h1 class="text-4xl font-bold mb-4">Writing</h1>
+      <p class="text-ink-muted text-lg max-w-2xl">
+        I write about accessibility, frontend engineering, assistive technology, and lessons learned from building software.
+      </p>
+    </header>
+
+    {articles.length > 0 ? (
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0 m-0" role="list">
+        {articles.map((article) => (
+          <li>
+            <ArticleCard article={article} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-ink-muted">
+        Articles are loading — if this persists, check back shortly or visit
+        <a href="https://medium.com/@sheriwilson_78666" rel="noopener noreferrer" target="_blank">
+          Medium directly
+        </a>.
+      </p>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Picture } from 'astro:assets';
+import sheriPhoto from '@/assets/images/sheri-wilson.jpg';
+import cpwaBadge from '@/assets/images/badge-cpwa.png';
+import openaiBadge from '@/assets/images/badge-openai-foundations.png';
+
+const certifications = [
+  {
+    image: cpwaBadge,
+    alt: 'IAAP Certified Professional in Web Accessibility (CPWA) badge',
+    title: 'Certified Professional in Web Accessibility (CPWA)',
+    issuer: 'International Association of Accessibility Professionals (IAAP)',
+    issued: 'December 2023',
+    verifyUrl: 'https://www.credly.com/badges/581b48a0-3db8-45da-934b-1596725a8885/public_url',
+  },
+  {
+    image: openaiBadge,
+    alt: 'OpenAI Applied AI Foundations Course certificate badge',
+    title: 'OpenAI Applied AI Foundations',
+    issuer: 'OpenAI',
+    issued: 'July 2026',
+    verifyUrl: 'https://www.credly.com/badges/76d050a2-2cdf-4b17-aa08-b6e8fb5ab302/public_url',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About Sheri Wilson — CPWA, frontend engineer, and accessibility advocate based in the Bay Area."
+>
+  <div class="section">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl font-bold mb-8">About</h1>
+
+      <div class="flex flex-col sm:flex-row gap-8 sm:gap-10 items-start">
+        <!-- Photo -->
+        <div class="shrink-0 mx-auto sm:mx-0">
+          <div class="relative w-40 h-40 sm:w-48 sm:h-48">
+            <div
+              class="absolute -inset-2 rounded-2xl border-2 border-accent-glow/60"
+              style="border-style: dashed;"
+              aria-hidden="true"
+            ></div>
+            <Picture
+              src={sheriPhoto}
+              alt="Portrait of Sheri Wilson, smiling"
+              widths={[160, 192, 384]}
+              sizes="(min-width: 640px) 192px, 160px"
+              formats={['avif', 'webp', 'jpeg']}
+              loading="eager"
+              class="w-full h-full object-cover rounded-2xl border-2 border-accent"
+            />
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="flex flex-col gap-6 text-lg text-ink-muted leading-relaxed">
+          <p>
+            I’m Sheri Wilson, a Bay Area frontend engineer and CPWA-certified accessibility 
+            professional.
+          </p>
+          <p>
+            My passion for accessibility engineering stems from knowing that every technical decision I make affects 
+            real people. I care about the details that determine whether an experience will truly work for everyone: semantic structure, 
+            keyboard interaction, focus management, screen reader behavior, and reliability across browsers and devices.
+          </p>
+          <p>
+            Much of my recent work has focused on shifting accessibility earlier in the product process — 
+            creating guidance, reviewing designs, documenting reusable patterns, and supporting implementation 
+            before issues become production defects.
+          </p>
+          <p>
+            I’ve also been applying AI to support that shift, helping teams identify accessibility issues earlier 
+            and turn guidance into practical implementation support.
+          </p>
+          <p>
+            When I'm not debugging focus management, I'm writing about accessibility
+            and frontend engineering, working out on my Peloton, practicing Spanish, 
+            or planning my next cafe stop in Europe with my husband.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/accessibility-engineering" class="btn-primary">Accessibility work</a>
+        <a href="/writing" class="btn-outline">Read my writing</a>
+      </div>
+
+      <!-- ===== Certifications ===== -->
+      <section aria-labelledby="certifications-heading" class="mt-20 pt-12 border-t border-surface-border">
+        <h2 id="certifications-heading" class="section-heading">Certifications</h2>
+        <ul class="grid sm:grid-cols-2 gap-5 list-none p-0 m-0" role="list">
+          {certifications.map(({ image, alt, title, issuer, issued, verifyUrl }) => (
+            <li>
+              <a
+                href={verifyUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+                class="card flex items-center gap-4 no-underline group h-full"
+              >
+                <Picture
+                  src={image}
+                  alt={alt}
+                  width={64}
+                  height={64}
+                  formats={['avif', 'webp', 'png']}
+                  class="w-16 h-16 shrink-0 rounded-lg object-contain bg-surface p-1"
+                />
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <p class="font-semibold text-ink group-hover:text-accent transition-colors leading-snug">
+                    {title}
+                  </p>
+                  <p class="text-ink-muted text-sm truncate">{issuer}</p>
+                  <p class="text-ink-faint text-xs font-mono mt-1">Issued {issued}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+import type { Article } from '@/lib/types';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+
+const date = new Date(article.pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="card flex flex-col gap-3 w-full">
+  {article.thumbnail && (
+    <img
+      src={article.thumbnail}
+      alt=""
+      aria-hidden="true"
+      width="400"
+      height="200"
+      class="w-full h-40 object-cover rounded-lg"
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+
+  <div class="flex flex-wrap gap-2">
+    {article.categories.slice(0, 3).map((cat) => (
+      <span class="tag">{cat}</span>
+    ))}
+  </div>
+
+  <h2s class="text-lg font-semibold leading-snug">
+    <a
+      href={article.link}
+      class="text-ink hover:text-accent no-underline hover:underline transition-colors"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      {article.title}
+      <span class="sr-only">(opens on Medium)</span>
+    </a>
+  </h2s>
+
+  <p class="text-ink-muted text-sm leading-relaxed flex-1">{article.description}</p>
+
+  <time
+    datetime={new Date(article.pubDate).toISOString()}
+    class="text-xs text-ink-muted font-mono"
+  >
+    {date}
+  </time>
+</article>

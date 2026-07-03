@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Sheri Wilson — accessibility consulting, frontend engineering, speaking."
+>
+  <div class="section">
+    <div class="max-w-xl">
+      <h1 class="text-4xl font-bold mb-6">Contact</h1>
+      <p class="text-ink-muted text-lg mb-10">
+        I welcome thoughtful professional connections around accessibility engineering, 
+        frontend development, inclusive product work, and AI-assisted software practices. 
+        LinkedIn is the best place to reach me.
+      </p>
+
+      <ul class="flex flex-col gap-4 list-none p-0 m-0" role="list">
+        <li>
+          <a
+            href="https://www.linkedin.com/in/sheri-wilson-a7615212/"
+            class="card flex items-center gap-4 no-underline group"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span class="text-accent font-mono text-sm w-20 shrink-0">LinkedIn</span>
+            <span class="text-ink-muted text-sm group-hover:text-ink transition-colors">
+              linkedin.com/in/sheriwilson
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

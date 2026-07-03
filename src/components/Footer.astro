@@ -1,0 +1,49 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-surface-border mt-24">
+  <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-ink-muted text-sm">
+      &copy; {year} Sheri Wilson. Built with
+      <a href="https://astro.build" class="text-accent">Astro</a>.
+    </p>
+    <nav aria-label="Social links">
+      <ul class="flex items-center gap-5 list-none p-0 m-0" role="list">
+        <li>
+          <a
+            href="https://www.linkedin.com/in/sheri-wilson-a7615212/"
+            class="text-ink-muted hover:text-accent transition-colors text-sm no-underline"
+            aria-label="Sheri Wilson on LinkedIn"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://medium.com/@sheriwilson_78666"
+            class="text-ink-muted hover:text-accent transition-colors text-sm no-underline"
+            aria-label="Sheri Wilson on Medium"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Medium
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/smgwilson"
+            class="text-ink-muted hover:text-accent transition-colors text-sm no-underline"
+            aria-label="Sheri Wilson on GitHub"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>

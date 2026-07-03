@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import cpwaBadge from '@/assets/images/badge-cpwa.png';
+
+const focus = [
+  {
+    heading: 'Semantic UI & ARIA',
+    body: 'Semantic markup, accessible names, ARIA states, live regions, composite widgets, and focus management patterns.',
+  },
+  {
+    heading: 'Accessible Components',
+    body: 'Building and reviewing React components with accessible names, keyboard interactions, focus management, and state announcements.',
+  },
+  {
+    heading: 'Screen Reader & Browser Testing',
+    body: 'Hands-on testing with NVDA, JAWS, VoiceOver, Narrator, and TalkBack across browser and device combinations.',
+  },
+  {
+    heading: 'WCAG Audits & Remediation',
+    body: 'WCAG 2.2 audits, AA remediation, prioritized recommendations, acceptance criteria, and durable fixes.',
+  },
+  {
+    heading: 'Accessibility in CI',
+    body: 'Automated checks, axe DevTools, accessibility review workflows, and regression prevention.',
+  },
+  {
+    heading: 'Accessibility Enablement',
+    body: 'Creating training materials, implementation guidance, and reusable documentation that help teams apply accessibility patterns independently.',
+  },
+];
+
+const cpwaCertificationUrl = 'https://www.credly.com/badges/581b48a0-3db8-45da-934b-1596725a8885/public_url';
+---
+
+<BaseLayout
+  title="Accessibility Engineering"
+  description="Sheri Wilson — CPWA-certified accessibility engineer specializing in accessibility implementation, ARIA patterns, screen reader testing, and inclusive frontend experiences."
+>
+  <div class="section">
+    <header class="mb-16">
+      <p class="font-mono text-accent text-sm tracking-widest uppercase mb-4">
+        Certified Professional in Web Accessibility
+      </p>
+      <h1 class="text-4xl font-bold mb-6">Accessibility Engineering</h1>
+      <p class="text-ink-muted text-lg max-w-2xl leading-relaxed">
+        As a CPWA-certified accessibility engineer, I help teams move beyond
+        checklist compliance and integrate accessibility across the full product
+        lifecycle — from design review and component architecture to implementation,
+        testing, documentation, and release quality.
+      </p>
+    </header>
+
+    <!-- Focus areas -->
+    <section aria-labelledby="focus-heading" class="mb-20">
+      <h2 id="focus-heading" class="section-heading">
+        How I Build Accessibility Into Products
+      </h2>
+      <p class="text-ink-muted mb-10 text-lg max-w-2xl leading-relaxed">
+        I focus on the details that determine whether accessibility works in practice:
+        semantics, keyboard interaction, focus behavior, assistive technology support,
+        testing coverage, and team adoption.
+      </p>
+
+      <ul class="grid sm:grid-cols-2 gap-6 list-none p-0 m-0" role="list">
+        {focus.map(({ heading, body }) => (
+          <li class="card">
+            <h3 class="font-semibold text-ink mb-2">{heading}</h3>
+            <p class="text-ink-muted text-sm leading-relaxed">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Credential and next steps -->
+    <section
+      aria-labelledby="certified-expertise-heading"
+      class="border-t border-slate-800 pt-14"
+    >
+      <h2 id="certified-expertise-heading" class="section-heading">
+        Certified Accessibility Expertise
+      </h2>
+
+      <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
+        <article class="card">
+          <div class="flex flex-col sm:flex-row gap-5">
+            <img
+              src={cpwaBadge.src}
+              alt=""
+              class="shrink-0 w-16 h-16 rounded-lg bg-slate-950 object-contain p-1"
+            />
+            <div>
+              <h3 class="font-semibold text-ink mb-2">
+                Certified Professional in Web Accessibility (CPWA)
+              </h3>
+              <p class="text-ink-muted text-sm leading-relaxed mb-4">
+                Formal accessibility credential supporting hands-on engineering work across WCAG, 
+                assistive technology, implementation, and inclusive product design.
+              </p>
+              <a href={cpwaCertificationUrl} class="link" target="_blank" rel="noopener noreferrer">
+                View CPWA certification
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h3 class="font-semibold text-ink mb-2">Keep exploring</h3>
+          <p class="text-ink-muted text-sm leading-relaxed mb-5">
+            Read related accessibility writing or connect professionally.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/writing" class="btn-primary">
+              Read writing
+            </a>
+            <a href="/contact" class="btn-secondary">
+              Contact
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

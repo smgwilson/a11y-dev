@@ -1,46 +1,63 @@
-# Astro Starter Kit: Basics
+# dev-a11y — Sheri Wilson's portfolio
 
-```sh
-npm create astro@latest -- --template basics
+Built with [Astro](https://astro.build), Tailwind CSS, and React islands.
+
+## Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+npm install @astrojs/tailwind @astrojs/react @astrojs/sitemap
+npm install tailwindcss @tailwindcss/typography
+npm install react react-dom
+npm install -D @types/react @types/react-dom
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### 2. Run dev server
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+npm run dev
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+### 3. Build for production
 
-## 🧞 Commands
+```bash
+npm run build
+npm run preview   # preview the production build locally
+```
 
-All commands are run from the root of the project, from a terminal:
+## Medium articles
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Articles are fetched from `https://medium.com/feed/@sheriwilson_78666` at build
+time via `src/lib/getMediumArticles.ts`. No client-side JavaScript is involved —
+the feed is parsed on the server and baked into the static HTML.
 
-## 👀 Want to learn more?
+To keep articles current in production, set up the daily GitHub Actions rebuild:
+1. Create a Vercel deploy hook: **Vercel → Settings → Git → Deploy Hooks**
+2. Add it as a repo secret named `VERCEL_DEPLOY_HOOK`
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Deploy to Vercel
+
+```bash
+npm install -g vercel
+vercel
+```
+
+Or connect your GitHub repo in the Vercel dashboard for automatic deploys on push.
+
+## Structure
+
+```
+src/
+  layouts/     BaseLayout.astro       — meta, skip link, nav, footer
+  components/  Nav, Footer, ArticleCard, ...
+  pages/       index, accessibility-engineering, ai-work, writing, about, contact
+  lib/         getMediumArticles.ts, types.ts
+  styles/      global.css
+  content/     case-studies/*.mdx     — add detailed case studies here
+public/
+  favicon.svg
+.github/
+  workflows/daily-rebuild.yml
+```

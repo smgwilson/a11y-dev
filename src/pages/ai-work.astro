@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    title: 'AI-Assisted Design Accessibility Reviews',
+    description: 'Designed and built internal AI-assisted tooling that reviews design files for accessibility concerns before implementation, helping teams identify issues like contrast, labeling, touch targets, and interaction expectations earlier in the product process.',
+    tags: ['AI Workflow', 'WCAG', 'Design Review'],
+  },
+  {
+    title: 'Accessible Menu Calendar Converter',
+    description: 'In development: an AI-assisted workflow that transforms image-based food service calendars into accessible, structured tables so screen reader users can navigate daily menu information by date.',
+    tags: ['OCR', 'Accessibility', 'Structured Data'],
+  },
+  // Add more projects here
+];
+---
+
+<BaseLayout
+  title="Selected AI Work"
+  description="How Sheri Wilson uses AI to solve real problems in accessibility and frontend engineering."
+>
+  <div class="section">
+    <header class="mb-16">
+      <p class="font-mono text-accent text-sm tracking-widest uppercase mb-4">
+        Practical AI · Real problems
+      </p>
+      <h1 class="text-4xl font-bold mb-6">Selected AI Work</h1>
+      <p class="text-ink-muted text-lg max-w-2xl leading-relaxed">
+        I use AI as a force multiplier, not a replacement for expertise.
+        The most interesting applications sit at the intersection of accessibility,
+        assistive technology, and AI workflows.
+      </p>
+    </header>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-heading">Selected AI Work</h2>
+      <ul class="flex flex-col gap-6 list-none p-0 m-0" role="list">
+        {projects.map(({ title, description, tags }) => (
+          <li class="card">
+            <div class="flex flex-wrap gap-2 mb-3">
+              {tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+            <h3 class="text-lg font-semibold mb-2">{title}</h3>
+            <p class="text-ink-muted text-sm leading-relaxed">{description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
